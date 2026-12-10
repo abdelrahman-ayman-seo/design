@@ -511,13 +511,14 @@ details summary:hover{color:var(--copper)}
 .mg-line.l3{top:74%;animation:mgdrift 62s ease-in-out infinite alternate-reverse;opacity:.7}
 @keyframes mgdrift{from{transform:rotate(-45deg) translate3d(-26px,0,0)}to{transform:rotate(-45deg) translate3d(26px,0,0)}}
 /* the name catches the cut on load */
-.lockup.pre .n1,.lockup.pre .n2{clip-path:inset(-18% 0 -18% 100%)}
-.lockup.cut .n1{animation:nameWipe .68s cubic-bezier(.22,.61,.24,1) .06s forwards}
-.lockup.cut .n2{animation:nameWipe .68s cubic-bezier(.22,.61,.24,1) .18s forwards}
-@keyframes nameWipe{
-  from{clip-path:inset(-18% 0 -18% 100%)}
-  to{clip-path:inset(-18% 0 -18% 0)}
+.lockup.pre .n1,.lockup.pre .n2{opacity:0;transform:translate3d(0,18px,0)}
+.lockup.cut .n1{animation:nameRise .7s cubic-bezier(.16,.84,.24,1) .04s forwards}
+.lockup.cut .n2{animation:nameRise .7s cubic-bezier(.16,.84,.24,1) .04s forwards}
+@keyframes nameRise{
+  from{opacity:0;transform:translate3d(0,18px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
 }
+h1.lockup .n1,h1.lockup .n2{will-change:opacity,transform;backface-visibility:hidden}
 .mg-off .spin-a,.mg-off .spin-b,.mg-off .mg-line{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
   .mg-plane,.mg-arcs,.mg-line{animation:none!important;transform:none}
